@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SITE } from "@/lib/content";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 
 const unbounded = localFont({
   src: "../fonts/unbounded-latin-wght-normal.woff2",
@@ -25,9 +27,9 @@ const instrument = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: "Coming Soon | Dun-Rite Detailing & Coatings",
+  title: "Dun-Rite Detailing & Coatings",
   description:
-    "Dun-Rite Detailing & Coatings is currently upgrading its website.",
+    "Professional detailing, ceramic coatings and paint correction in Myrtle Beach, South Carolina.",
   icons: {
     icon: [{ url: "/img/logo.png", type: "image/png", sizes: "160x160" }],
     apple: [{ url: "/img/logo.png", type: "image/png", sizes: "160x160" }],
@@ -42,7 +44,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${unbounded.variable} ${manrope.variable} ${instrument.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Nav />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
