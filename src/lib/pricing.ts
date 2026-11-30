@@ -89,13 +89,13 @@ export const PRICING_CATEGORIES: PricingCategory[] = [
       },
       {
         name: "Level 1",
-        media: MEDIA.ceramicDetail,
+        media: MEDIA.ceramicLevelOne,
         options: [{ label: "Starting at", amount: 850, startingAt: true }],
         note: "Mobile or studio installation.",
       },
       {
         name: "Level 2",
-        media: MEDIA.ceramic,
+        media: MEDIA.ceramicLevelTwo,
         badge: "Most popular",
         options: [{ label: "Starting at", amount: 1399, startingAt: true }],
         note: "Studio only.",

@@ -214,6 +214,15 @@ const M = {
     "Ceramic coating isn’t about shine alone.It’s about UV protection, easier maintenance, and keepin.jpg",
     "Ceramic coating applied to protect the paint and keep maintenance easy",
   ),
+  ceramicLevelOne: newImage(
+    "1.jpg",
+    "Yellow Corvette in the Dun-Rite detailing studio",
+  ),
+  ceramicLevelTwo: {
+    kind: "image",
+    src: "/img/che.jpeg",
+    alt: "Red Corvette in the Dun-Rite detailing studio",
+  },
   ppfDetail: newImage(
     "Ceramic coated this Porsche with our 9-Year System X package. 🛡️💎✔️ Paint sealed for long-term.jpg",
     "Porsche with long-term ceramic protection and paint protection film details",
