@@ -31,6 +31,8 @@ const TILES: Tile[] = [
   { media: MEDIA.gallerySeven, label: "Classic Corvette", cls: "md:col-span-4 aspect-[3/4]" },
   { media: MEDIA.galleryEight, label: "Gray Corvette in the studio", cls: "md:col-span-4 aspect-[3/4]" },
   { media: MEDIA.galleryNine, label: "Classic Corvette and motorcycle", cls: "md:col-span-4 aspect-[3/4]" },
+  { media: MEDIA.ceramicPhotoOne, label: "Black Widow · 2-year System X ceramic coating", cls: "md:col-span-4 aspect-[3/4]" },
+  { media: MEDIA.ceramicPhotoTwo, label: "Black Widow · ceramic coating gloss", cls: "md:col-span-4 aspect-[3/4]" },
   { media: MEDIA.videoOne, label: "Detailing video 1", cls: "md:col-span-4 aspect-[3/4]" },
   { media: MEDIA.videoTwo, label: "Detailing video 2", cls: "md:col-span-4 aspect-[3/4]" },
   { media: MEDIA.videoThree, label: "Detailing video 3", cls: "md:col-span-4 aspect-[3/4]" },

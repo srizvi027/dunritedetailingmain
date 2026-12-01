@@ -167,6 +167,21 @@ const newImage = (filename: string, alt: string): Media => ({
   alt,
 });
 
+const ceramicPhoto = (filename: string, alt: string): Media => ({
+  kind: "image",
+  src: `/img/ceramic%20photos/${encodeURIComponent(filename)}`,
+  alt,
+});
+
+const ceramicPhotoOne = ceramicPhoto(
+  "This Black Widow just received our 2-year System X ceramic coating. Deep gloss, slick paint, and.jpg",
+  "Black Widow after a 2-year System X ceramic coating",
+);
+const ceramicPhotoTwo = ceramicPhoto(
+  "This Black Widow just received our 2-year System X ceramic coating. Deep gloss, slick paint, and (1).jpg",
+  "Black Widow showing the deep gloss of its 2-year System X ceramic coating",
+);
+
 const interiorDisaster = newImage(
   "⚠️Warning- kids at play, interior disaster detail unfolding! Swipe left to see the before & afte.jpg",
   "Interior detail before and after on a heavily used family vehicle",
@@ -214,6 +229,8 @@ const M = {
     "Ceramic coating isn’t about shine alone.It’s about UV protection, easier maintenance, and keepin.jpg",
     "Ceramic coating applied to protect the paint and keep maintenance easy",
   ),
+  ceramicPhotoOne,
+  ceramicPhotoTwo,
   ceramicLevelOne: newImage(
     "1.jpg",
     "Yellow Corvette in the Dun-Rite detailing studio",
@@ -228,10 +245,7 @@ const M = {
     "Porsche with long-term ceramic protection and paint protection film details",
   ),
   paintCorrectionMain: INSTAGRAM_PHOTOS.instagramHonda,
-  ceramicMain: newImage(
-    "Ceramic coating isn’t about shine alone.It’s about UV protection, easier maintenance, and keepin.jpg",
-    "Vehicle being treated with a ceramic coating for durable paint protection",
-  ),
+  ceramicMain: ceramicPhotoOne,
   ppfMain: newImage(
     "Ceramic coated this Porsche with our 9-Year System X package. 🛡️💎✔️ Paint sealed for long-term.jpg",
     "Porsche showcased with clear paint protection film and ceramic protection",
@@ -521,7 +535,7 @@ export const SERVICES: Service[] = [
       "Crystal Coating, Pro+ Ceramic Coating, Max G+ Coating",
     ],
     media: M.ceramicMain,
-    gallery: [M.ceramicMain, M.ceramicDetail, M.ppfDetail],
+    gallery: [M.ceramicPhotoOne, M.ceramicPhotoTwo, M.ceramicDetail, M.ppfDetail],
     page: true,
     related: ["paint-correction", "wash-and-wax", "interior-detailing"],
   },
