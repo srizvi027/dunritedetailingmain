@@ -142,6 +142,91 @@ body {
   mix-blend-mode: overlay;
 }
 
+.holiday-wire {
+  border-top: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.7);
+}
+
+.holiday-bulb {
+  position: absolute;
+  top: 0.9rem;
+  width: 8px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+  animation: holiday-twinkle 1.8s ease-in-out infinite alternate;
+}
+
+.holiday-bulb-0 { color: #ed1a70; background: #ed1a70; }
+.holiday-bulb-1 { color: #ffd166; background: #ffd166; }
+.holiday-bulb-2 { color: #86efac; background: #86efac; }
+.holiday-bulb-3 { color: #93c5fd; background: #93c5fd; }
+
+@keyframes holiday-twinkle {
+  0%, 35% { opacity: 0.35; transform: translateY(0) scale(0.85); }
+  70%, 100% { opacity: 1; transform: translateY(2px) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-bulb { animation: none; }
+}
+
+.holiday-popup-card {
+  max-height: calc(100dvh - 1.5rem);
+}
+
+.holiday-popup-art {
+  animation: holiday-gift-float 3.2s ease-in-out infinite;
+}
+
+.holiday-popup-art-revealed {
+  animation: holiday-coupon-glow 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes holiday-gift-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-7px) rotate(1deg); }
+}
+
+@keyframes holiday-coupon-glow {
+  from { filter: drop-shadow(0 0 8px rgba(237, 26, 112, 0.18)); }
+  to { filter: drop-shadow(0 0 20px rgba(237, 26, 112, 0.42)); }
+}
+
+@media (max-height: 620px) {
+  .holiday-popup-card {
+    gap: 0.5rem;
+    padding: 2.75rem 1.25rem 1rem;
+  }
+
+  .holiday-popup-art {
+    width: min(32vw, 125px);
+  }
+
+  .holiday-popup-card h2 {
+    font-size: clamp(1.15rem, 3.5vh, 1.65rem);
+  }
+
+  .holiday-popup-card p {
+    margin-top: 0.4rem;
+    line-height: 1.35;
+  }
+
+  .holiday-popup-card .btn {
+    margin-top: 0.6rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-popup-art,
+  .holiday-popup-art-revealed {
+    animation: none;
+  }
+}
+
 /* ---------- Buttons ---------- */
 .btn {
   position: relative;

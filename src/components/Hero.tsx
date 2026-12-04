@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import LoopVideo from "./LoopVideo";
-import { MEDIA, SITE } from "@/lib/content";
+import { MEDIA } from "@/lib/content";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -26,6 +26,105 @@ function useLoaderDone() {
     };
   }, []);
   return ready;
+}
+
+function Snowfall() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    const particles: Array<{
+      x: number;
+      y: number;
+      radius: number;
+      speed: number;
+      drift: number;
+      opacity: number;
+    }> = [];
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * ratio;
+      canvas.height = rect.height * ratio;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const targetCount = Math.max(45, Math.floor(rect.width / 22));
+      particles.length = 0;
+      for (let i = 0; i < targetCount; i += 1) {
+        particles.push({
+          x: Math.random() * rect.width,
+          y: Math.random() * rect.height,
+          radius: 0.7 + Math.random() * 1.8,
+          speed: 0.25 + Math.random() * 0.75,
+          drift: (Math.random() - 0.5) * 0.35,
+          opacity: 0.25 + Math.random() * 0.55,
+        });
+      }
+    };
+
+    let frame = 0;
+    const draw = () => {
+      const rect = canvas.getBoundingClientRect();
+      context.clearRect(0, 0, rect.width, rect.height);
+
+      for (const particle of particles) {
+        particle.y += particle.speed;
+        particle.x += particle.drift + Math.sin(particle.y * 0.012) * 0.12;
+
+        if (particle.y > rect.height + 4) {
+          particle.y = -4;
+          particle.x = Math.random() * rect.width;
+        }
+        if (particle.x > rect.width + 4) particle.x = -4;
+        if (particle.x < -4) particle.x = rect.width + 4;
+
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(255, 255, 255, ${particle.opacity})`;
+        context.fill();
+      }
+
+      frame = window.requestAnimationFrame(draw);
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+    draw();
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
+      aria-hidden
+    />
+  );
+}
+
+function HolidayLights() {
+  return (
+    <div className="holiday-lights pointer-events-none absolute left-0 right-0 top-[108px] z-[6] h-10 overflow-hidden" aria-hidden>
+      <div className="holiday-wire absolute left-[-2%] right-[-2%] top-2 h-4 rotate-[-1deg]" />
+      {Array.from({ length: 18 }).map((_, index) => (
+        <span
+          key={index}
+          className={`holiday-bulb holiday-bulb-${index % 4}`}
+          style={{ left: `${2 + index * 5.65}%`, animationDelay: `${index * 0.16}s` }}
+        />
+      ))}
+    </div>
+  );
 }
 
 function Line({
@@ -74,7 +173,7 @@ export default function Hero() {
   return (
     <section
       ref={ref}
-      className="grain relative flex min-h-[100svh] items-end overflow-hidden bg-black"
+      className="grain relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-black text-center"
       aria-label="Introduction"
     >
       {/* Full-bleed video background */}
@@ -101,19 +200,14 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
+      <Snowfall />
+      <HolidayLights />
+
       <motion.div
         style={reduce ? undefined : { y: textY, opacity: fade }}
-        className="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-16 pt-32 sm:px-8 md:pb-20 lg:px-12"
+        className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col items-center px-5 pb-10 pt-28 sm:px-8 md:pb-14 lg:px-12"
       >
-        <motion.p
-          {...fadeUp(0.35)}
-          className="eyebrow mb-6 max-w-[22rem] leading-relaxed sm:max-w-none"
-        >
-          Auto Detailing <span className="text-pink">·</span> Ceramic Coating{" "}
-          <span className="text-pink">·</span> Paint Correction
-        </motion.p>
-
-        <h1 className="font-display font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(2.35rem,12.4vw,3.8rem)] md:text-[clamp(3.4rem,9.4vw,9.5rem)]">
+        <h1 className="mx-auto font-display font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(2.35rem,12.4vw,3.8rem)] md:text-[clamp(3.4rem,8vw,8rem)]">
           <Line ready={ready} delay={0.25} className="type-3d">Your</Line>
           <Line ready={ready} delay={0.38} className="type-3d">Vehicle.</Line>
           <Line ready={ready} delay={0.51} className="type-pink">Redefined.</Line>
@@ -121,30 +215,32 @@ export default function Hero() {
 
         <motion.p
           {...fadeUp(0.9)}
-          className="mt-8 max-w-md text-base leading-relaxed text-silver md:max-w-lg md:text-lg"
+          className="mx-auto mt-6 max-w-md text-base leading-relaxed text-silver md:max-w-lg md:text-lg"
         >
           Professional detailing and paint protection designed to restore your vehicle&apos;s
           appearance and preserve its finish.
         </motion.p>
 
-        <motion.div {...fadeUp(1.05)} className="mt-9 flex w-full max-w-3xl flex-col gap-3 sm:flex-row">
+        <motion.div {...fadeUp(1.05)} className="mx-auto mt-6 flex w-fit flex-col gap-3 sm:flex-row">
           <Link
             href="/services"
-            className="btn btn-pink group relative min-h-14 flex-1 overflow-hidden px-5 py-4 text-center text-xs tracking-[0.12em] sm:text-sm"
+            className="btn btn-pink group relative w-[180px] overflow-hidden"
           >
             <span
               aria-hidden
               className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center opacity-0 transition-opacity duration-300 group-hover:opacity-30 group-focus-visible:opacity-30"
               style={{ backgroundImage: `url('${MEDIA.instagramRaptor.src}')` }}
             />
-            Explore Detailing Services <span className="arrow" aria-hidden>→</span>
+            Services
           </Link>
           <a
-            href={`tel:${SITE.tel}`}
-            className="btn btn-ghost min-h-14 flex-1 px-5 py-4 text-center text-xs tracking-[0.12em] sm:text-sm"
-            aria-label={`Call Dun-Rite at ${SITE.phone}`}
+            href="https://app.urable.com/virtual-shop/2IpuGkWkb7g1wJxVPgIT"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-ghost w-[180px]"
+            aria-label="Book now with Dun-Rite Detailing"
           >
-            Call <strong className="font-extrabold">{SITE.phone}</strong>
+            Book now
           </a>
         </motion.div>
       </motion.div>
