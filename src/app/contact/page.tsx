@@ -63,6 +63,34 @@ export default function ContactPage() {
               </div>
             </Reveal>
           </div>
+          <div className="lg:col-span-12">
+            <Reveal>
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="eyebrow mb-2 text-pink">Find us</p>
+                  <h2 className="font-display text-xl font-extrabold uppercase">{SITE.location}</h2>
+                </div>
+                <a
+                  href="https://maps.app.goo.gl/tikwNBmsx9AGSMJLA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost"
+                >
+                  Open in Google Maps
+                </a>
+              </div>
+              <div className="mt-6 h-[360px] overflow-hidden border border-white/10 sm:h-[440px]">
+                <iframe
+                  title={`${SITE.name} location on Google Maps`}
+                  src="https://www.google.com/maps?q=Dun-Rite+Detailing+%26+Ceramic+Coatings%4033.6493369,-79.0213008&z=15&output=embed"
+                  className="h-full w-full border-0"
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
     </>
