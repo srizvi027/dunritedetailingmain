@@ -19,7 +19,7 @@ export const SITE = {
   bookUrl: "https://app.urable.com/virtual-shop/2IpuGkWkb7g1wJxVPgIT",
   instagram: "https://www.instagram.com/dunritedetailing/",
   facebook: "https://www.facebook.com/DunRiteMobileWash/",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dunritedetailing.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dunritedetailing.com",
   areas: [
     "Myrtle Beach",
     "North Myrtle Beach",
