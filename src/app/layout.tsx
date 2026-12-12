@@ -35,6 +35,9 @@ export const metadata: Metadata = {
   },
   description:
     "Professional mobile and in-shop auto detailing, ceramic coating, paint correction and paint protection in Myrtle Beach, SC. Request a free quote.",
+  verification: {
+    google: "zbMh7LC3Fdow2XL3AFR4Auoxuhg15_BXGqNmeMdXQLk",
+  },
   openGraph: {
     type: "website",
     siteName: SITE.name,
