@@ -47,7 +47,7 @@ export default function QuotePage() {
                   rel="noopener noreferrer"
                   className="btn btn-ghost mt-8 w-full"
                 >
-                  Book online
+                  Book Now
                 </a>
               </div>
             </Reveal>

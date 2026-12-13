@@ -46,7 +46,7 @@ export default function PricingOverview() {
             rel="noopener noreferrer"
             className="btn btn-pink"
           >
-            Book a service <span className="arrow" aria-hidden>→</span>
+            Book Now <span className="arrow" aria-hidden>→</span>
           </a>
         </div>
         <p className="mt-5 text-xs leading-relaxed text-steel">

@@ -47,7 +47,7 @@ const FAQS = [
   {
     question: "Can I book online?",
     answer:
-      "Yes. Use the Book online link to visit Dun-Rite's scheduling page, or contact the team by phone.",
+      "Yes. Use the Book Now link to visit Dun-Rite's scheduling page, or contact the team by phone.",
   },
 ];
 
@@ -118,7 +118,7 @@ export default function AboutPage() {
                 <p className="mt-4 max-w-3xl leading-relaxed text-silver">{faq.answer}</p>
                 {faq.question === "How do I get a quote?" && (
                   <Link href="/get-a-quote" className="u-link mt-3 inline-block text-sm font-bold text-pink">
-                    Request a free quote →
+                    Get a Quote →
                   </Link>
                 )}
                 {faq.question === "Can I book online?" && (
@@ -128,7 +128,7 @@ export default function AboutPage() {
                     rel="noopener noreferrer"
                     className="u-link mt-3 inline-block text-sm font-bold text-pink"
                   >
-                    Book online →
+                    Book Now →
                   </a>
                 )}
               </details>

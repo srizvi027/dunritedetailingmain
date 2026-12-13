@@ -100,7 +100,7 @@ export default function ServicesIndex({
                               href={`/get-a-quote?service=${encodeURIComponent(s.title)}`}
                               className="u-link text-[0.7rem] font-extrabold uppercase tracking-[0.2em] text-pink"
                             >
-                              Get a quote
+                              Get a Quote
                             </Link>
                           </div>
                         </div>
@@ -138,7 +138,7 @@ export default function ServicesIndex({
                 </p>
               </div>
               <Link href="/get-a-quote" className="btn btn-pink mt-5 w-full">
-                Request a free quote <span className="arrow" aria-hidden>→</span>
+                Get a Quote <span className="arrow" aria-hidden>→</span>
               </Link>
             </div>
           </div>

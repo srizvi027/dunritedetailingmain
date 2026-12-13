@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import LoopVideo from "./LoopVideo";
-import { MEDIA } from "@/lib/content";
+import { MEDIA, SITE } from "@/lib/content";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -234,13 +234,13 @@ export default function Hero() {
             Services
           </Link>
           <a
-            href="https://app.urable.com/virtual-shop/2IpuGkWkb7g1wJxVPgIT"
+            href={SITE.bookUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-ghost w-[180px]"
-            aria-label="Book now with Dun-Rite Detailing"
+            aria-label="Book Now with Dun-Rite Detailing"
           >
-            Book now
+            Book Now
           </a>
         </motion.div>
       </motion.div>

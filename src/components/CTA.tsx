@@ -29,7 +29,7 @@ export default function CTA({
         </Reveal>
         <Reveal delay={0.25} className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link href="/get-a-quote" className="btn btn-pink">
-            Get a free quote <span className="arrow" aria-hidden>→</span>
+            Get a Quote <span className="arrow" aria-hidden>→</span>
           </Link>
           <a href={`tel:${SITE.tel}`} className="btn btn-ghost">
             Call {SITE.phone}

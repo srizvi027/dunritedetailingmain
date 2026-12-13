@@ -1,4 +1,4 @@
-import { MEDIA, type Media } from "@/lib/content";
+import { COATING_TIERS, MEDIA, type Media } from "@/lib/content";
 
 export type PriceOption = {
   label: string;
@@ -88,22 +88,22 @@ export const PRICING_CATEGORIES: PricingCategory[] = [
         options: [{ label: "Wheels", amount: 125 }],
       },
       {
-        name: "Level 1",
+        name: `${COATING_TIERS[0].level} — ${COATING_TIERS[0].name}`,
         media: MEDIA.ceramicLevelOne,
-        options: [{ label: "Starting at", amount: 850, startingAt: true }],
+        options: [{ label: "Starting at", amount: COATING_TIERS[0].startingPrice, startingAt: true }],
         note: "Mobile or studio installation.",
       },
       {
-        name: "Level 2",
+        name: `${COATING_TIERS[1].level} — ${COATING_TIERS[1].name}`,
         media: MEDIA.ceramicLevelTwo,
         badge: "Most popular",
-        options: [{ label: "Starting at", amount: 1399, startingAt: true }],
+        options: [{ label: "Starting at", amount: COATING_TIERS[1].startingPrice, startingAt: true }],
         note: "Studio only.",
       },
       {
-        name: "Level 3",
+        name: `${COATING_TIERS[2].level} — ${COATING_TIERS[2].name}`,
         media: MEDIA.instagramRaptor,
-        options: [{ label: "Starting at", amount: 1999, startingAt: true }],
+        options: [{ label: "Starting at", amount: COATING_TIERS[2].startingPrice, startingAt: true }],
         note: "Studio only.",
       },
     ],

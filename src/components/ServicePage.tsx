@@ -76,7 +76,7 @@ export default function ServicePage({ service }: { service: Service }) {
               href={`/get-a-quote?service=${encodeURIComponent(service.title)}`}
               className="btn btn-pink"
             >
-              Get a quote <span className="arrow" aria-hidden>→</span>
+              Get a Quote <span className="arrow" aria-hidden>→</span>
             </Link>
             <a href={`tel:${SITE.tel}`} className="btn btn-ghost">
               {SITE.phone}
@@ -121,14 +121,15 @@ export default function ServicePage({ service }: { service: Service }) {
                   ))}
                 </ul>
                 <p className="mt-6 text-xs leading-relaxed text-steel">
-                  Pricing depends on your vehicle and its condition. Request a quote for exact
-                  details.
+                  {isCeramic
+                    ? "Coating pricing depends on vehicle size and paint condition. If your vehicle needs additional paint correction, we’ll quote that work separately before proceeding."
+                    : "Pricing depends on your vehicle and its condition. Request a quote for exact details."}
                 </p>
                 <Link
                   href={`/get-a-quote?service=${encodeURIComponent(service.title)}`}
                   className="btn btn-pink mt-6 w-full"
                 >
-                  Get a quote
+                  Get a Quote
                 </Link>
               </div>
             </Reveal>
@@ -161,16 +162,22 @@ export default function ServicePage({ service }: { service: Service }) {
                         {t.badge}
                       </span>
                     )}
-                    <span className="font-display text-xs text-steel">0{i + 1}</span>
+                    <span className="font-display text-xs text-steel">{t.level}</span>
                     <h3 className="mt-10 font-display text-2xl font-extrabold uppercase leading-tight tracking-tight">
                       {t.name}
                     </h3>
                     <p className="mt-4 flex-1 leading-relaxed text-silver">{t.text}</p>
+                    <p className="mt-6 font-display text-xl font-bold text-white">
+                      ${t.startingPrice.toLocaleString("en-US")}+
+                      <span className="ml-2 text-xs font-medium uppercase tracking-wide text-steel">
+                        starting at
+                      </span>
+                    </p>
                     <Link
                       href={`/get-a-quote?service=${encodeURIComponent(t.name)}`}
                       className="btn btn-ghost mt-10"
                     >
-                      Quote this coating
+                      Get a Quote
                     </Link>
                   </article>
                 </Reveal>

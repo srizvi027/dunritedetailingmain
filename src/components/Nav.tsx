@@ -248,7 +248,7 @@ export default function Nav() {
               rel="noopener noreferrer"
               className="btn btn-pink relative z-[110] !px-5 !py-3 sm:!px-7"
             >
-              Book now
+              Book Now
             </a>
             <button
               type="button"
@@ -367,7 +367,7 @@ export default function Nav() {
 
               <div className="mt-10 space-y-3 text-sm text-silver">
                 <Link href="/get-a-quote" className="btn btn-ghost w-full">
-                  Get a free quote
+                  Get a Quote
                 </Link>
                 <a href={`tel:${SITE.tel}`} className="block pt-4 font-display text-xl font-bold text-white">
                   {SITE.phone}

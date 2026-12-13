@@ -646,19 +646,25 @@ export const SERVICES: Service[] = [
 export const COATING_TIERS = [
   {
     id: "crystal",
+    level: "Level 1",
     name: "Crystal Coating",
+    startingPrice: 997,
     badge: null,
     text: "Suited to daily drivers that need affordable, long-lasting paint protection.",
   },
   {
     id: "pro-plus",
+    level: "Level 2",
     name: "Pro+ Ceramic Coating",
+    startingPrice: 1399,
     badge: "Most popular",
     text: "The best balance of protection, appearance and value.",
   },
   {
     id: "max-g-plus",
+    level: "Level 3",
     name: "Max G+ Coating",
+    startingPrice: 1999,
     badge: null,
     text: "The highest level of long-term ceramic protection Dun-Rite offers.",
   },

@@ -63,7 +63,7 @@ export default function ServicesPage() {
                       href={`/get-a-quote?service=${encodeURIComponent(s.title)}`}
                       className="btn btn-pink"
                     >
-                      Get a quote
+                      Get a Quote
                     </Link>
                   </div>
                 </Reveal>
@@ -90,7 +90,7 @@ export default function ServicesPage() {
                       href={`/get-a-quote?service=${encodeURIComponent(o)}`}
                       className="u-link shrink-0 text-[0.68rem] tracking-[0.2em] text-pink"
                     >
-                      Quote
+                      Get a Quote
                     </Link>
                   </li>
                 </Reveal>
@@ -118,7 +118,7 @@ export default function ServicesPage() {
                         href={`/get-a-quote?service=${encodeURIComponent(t.name)}`}
                         className="u-link shrink-0 text-[0.68rem] font-extrabold uppercase tracking-[0.2em] text-pink"
                       >
-                        Quote
+                        Get a Quote
                       </Link>
                     </div>
                     <p className="mt-2 max-w-md text-sm text-silver">{t.text}</p>

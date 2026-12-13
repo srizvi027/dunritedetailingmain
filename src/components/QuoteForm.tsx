@@ -230,7 +230,7 @@ export default function QuoteForm() {
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <a href={status.mailto} className="btn btn-pink">Email this request</a>
             <a href={`tel:${SITE.tel}`} className="btn btn-ghost">Call {SITE.phone}</a>
-            <a href={SITE.bookUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">Book online</a>
+            <a href={SITE.bookUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">Book Now</a>
           </div>
         </div>
       )}

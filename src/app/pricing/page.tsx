@@ -75,7 +75,7 @@ export default function PricingPage() {
                 Ready to book?
               </h2>
               <p className="mt-2 text-sm text-silver">
-                Book online or call us to confirm the right service for your vehicle.
+                Use Book Now or call us to confirm the right service for your vehicle.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -85,7 +85,7 @@ export default function PricingPage() {
                 rel="noopener noreferrer"
                 className="btn btn-pink"
               >
-                Book online <span className="arrow" aria-hidden>→</span>
+                Book Now <span className="arrow" aria-hidden>→</span>
               </a>
               <a href={`tel:${SITE.tel}`} className="btn btn-ghost">
                 Call {SITE.phone}

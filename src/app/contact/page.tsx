@@ -47,8 +47,8 @@ export default function ContactPage() {
                 </li>
               </ul>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-                <Link href="/get-a-quote" className="btn btn-pink">Get a free quote</Link>
-                <a href={SITE.bookUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">Book now</a>
+                <Link href="/get-a-quote" className="btn btn-pink">Get a Quote</Link>
+                <a href={SITE.bookUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">Book Now</a>
               </div>
             </Reveal>
           </div>

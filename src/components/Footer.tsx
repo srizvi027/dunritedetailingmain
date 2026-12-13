@@ -15,9 +15,14 @@ export default function Footer() {
             serving Myrtle Beach and the Grand Strand.
           </p>
           <p className="accent mt-5 text-xl text-white">{SITE.tagline}</p>
-          <Link href="/get-a-quote" className="btn btn-pink mt-8">
-            Book now <span className="arrow" aria-hidden>→</span>
-          </Link>
+          <a
+            href={SITE.bookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-pink mt-8"
+          >
+            Book Now <span className="arrow" aria-hidden>→</span>
+          </a>
         </div>
 
         <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8">
