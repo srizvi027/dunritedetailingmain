@@ -207,21 +207,28 @@ export default function Hero() {
         style={reduce ? undefined : { y: textY, opacity: fade }}
         className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-col items-center px-5 pb-10 pt-28 sm:px-8 md:pb-14 lg:px-12"
       >
-        <h1 className="mx-auto font-display font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(2.35rem,12.4vw,3.8rem)] md:text-[clamp(3.4rem,8vw,8rem)]">
-          <Line ready={ready} delay={0.25} className="type-3d">Your</Line>
-          <Line ready={ready} delay={0.38} className="type-3d">Vehicle.</Line>
-          <Line ready={ready} delay={0.51} className="type-pink">Redefined.</Line>
+        <h1 className="mx-auto font-display font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(1.9rem,8.5vw,3.8rem)] md:text-[clamp(3.4rem,8vw,8rem)]">
+          <Line ready={ready} delay={0.25} className="type-3d">Mobile Auto</Line>
+          <Line ready={ready} delay={0.38} className="type-3d">Detailing in</Line>
+          <Line ready={ready} delay={0.51} className="type-pink">Myrtle Beach, SC</Line>
         </h1>
 
         <motion.p
           {...fadeUp(0.9)}
-          className="mx-auto mt-6 max-w-md text-base leading-relaxed text-silver md:max-w-lg md:text-lg"
+          className="accent mx-auto mt-6 text-2xl text-white sm:text-4xl"
         >
-          Professional detailing and paint protection designed to restore your vehicle&apos;s
-          appearance and preserve its finish.
+          Your Vehicle. Redefined.
         </motion.p>
 
-        <motion.div {...fadeUp(1.05)} className="mx-auto mt-6 flex w-fit flex-col gap-3 sm:flex-row">
+        <motion.p
+          {...fadeUp(0.98)}
+          className="mx-auto mt-6 max-w-md text-base leading-relaxed text-silver md:max-w-lg md:text-lg"
+        >
+          Mobile detailing at your home or office, with in-studio paint protection when your
+          vehicle needs it.
+        </motion.p>
+
+        <motion.div {...fadeUp(1.1)} className="mx-auto mt-6 flex w-fit flex-col gap-3 sm:flex-row">
           <Link
             href="/services"
             className="btn btn-pink group relative w-[180px] overflow-hidden"

@@ -8,7 +8,7 @@
 export const SITE = {
   name: "Dun-Rite Detailing & Coatings",
   legalName: "Dun-Rite Detailing LLC",
-  tagline: "Protect Your Investment. Elevate Your Drive. Stay Dun-Rite.",
+  tagline: "Your Vehicle. Redefined.",
   phone: "(843) 318-9843",
   tel: "+18433189843",
   email: "dunritedetailingllc19@gmail.com",
@@ -19,7 +19,7 @@ export const SITE = {
   bookUrl: "https://app.urable.com/virtual-shop/2IpuGkWkb7g1wJxVPgIT",
   instagram: "https://www.instagram.com/dunritedetailing/",
   facebook: "https://www.facebook.com/DunRiteMobileWash/",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dunritedetailing.com",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dunritedetailing.com").replace(/\/+$/, ""),
   areas: [
     "Myrtle Beach",
     "North Myrtle Beach",
@@ -407,7 +407,7 @@ export const MEDIA = M;
 export const SERVICES: Service[] = [
   {
     slug: "interior-detailing",
-    title: "Interior Detailing",
+    title: "Interior Car Detailing",
     group: "Detailing",
     tagline: "A cabin that feels new again.",
     blurb:
@@ -527,6 +527,7 @@ export const SERVICES: Service[] = [
     body: [
       "Ceramic coating is a protective layer that takes your vehicle's finish to the next level. It adds gloss and water beading, protects against UV and oxidation, and makes your vehicle easier to clean.",
       "Dun-Rite applies System X ceramic coatings in three levels. Pick the one that matches how you drive and how long you want your finish protected, and we'll recommend the right fit for your vehicle.",
+      "Before application, we assess the paint and discuss any preparation it needs. If paint correction is recommended, we quote that work separately before proceeding with the coating.",
     ],
     includes: [
       "Gloss and water beading",
@@ -541,7 +542,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "paint-protection-film",
-    title: "Paint Protection Film",
+    title: "Paint Protection Film (PPF)",
     group: "Coatings",
     tagline: "A clear shield for your paint.",
     blurb:
@@ -559,6 +560,28 @@ export const SERVICES: Service[] = [
     gallery: [M.ppfVideo],
     page: true,
     related: ["ceramic-coating", "paint-correction", "exterior-detailing"],
+  },
+  {
+    slug: "monthly-mobile-car-detailing",
+    title: "Monthly Mobile Car Detailing",
+    group: "Detailing",
+    tagline: "A simpler way to keep your vehicle cared for.",
+    blurb:
+      "Ask about recurring mobile detailing in Myrtle Beach and the surrounding approved service areas.",
+    body: [
+      "Dun-Rite offers mobile detailing and a vehicle-care membership for regular upkeep. Get in touch to ask about monthly service for your car in Myrtle Beach and across our service areas.",
+      "The current pricing page lists the Dun-Rite Vehicle Care Membership at $100, but does not state its billing frequency, included services, or eligibility requirements. Contact us to confirm the current terms before enrolling.",
+      "To check eligibility, send your vehicle details and service location with a quote request. Our team will confirm whether the plan and mobile service are available for your vehicle.",
+    ],
+    includes: [
+      "Recurring mobile detailing inquiry",
+      "Service-area and appointment availability check",
+      "Vehicle-specific eligibility and plan terms confirmed before booking",
+    ],
+    media: M.mobileDetailing,
+    gallery: [M.mobileDetailing, M.mobilePromo],
+    page: true,
+    related: ["interior-detailing", "exterior-detailing", "wash-and-wax"],
   },
   {
     slug: "crystal-coating",
@@ -739,7 +762,17 @@ export const NAV_SERVICES: NavServiceItem[] = [
         desc: "Clear, bright lenses",
         href: "/services/headlight-restoration",
       },
+      {
+        title: "Monthly Mobile Car Detailing",
+        desc: "Recurring vehicle care",
+        href: "/services/monthly-mobile-car-detailing",
+      },
     ],
+  },
+  {
+    title: "Service Areas",
+    desc: "Mobile detailing across the Grand Strand",
+    href: "/service-areas",
   },
   {
     title: "Boat Detailing",
@@ -797,6 +830,7 @@ export const QUOTE_OPTIONS = {
     "Paint Protection Film",
   ],
   boat: ["Boating Detail"],
+  membership: ["Dun-Rite Vehicle Care Membership"],
 };
 
 export const CONSENT_TEXT =

@@ -10,9 +10,9 @@ import CTA from "@/components/CTA";
 import HolidayOfferPopup from "@/components/HolidayOfferPopup";
 
 export const metadata: Metadata = {
-  title: { absolute: "Dun-Rite Detailing & Coatings | Myrtle Beach" },
+  title: { absolute: "Mobile Auto Detailing in Myrtle Beach, SC | Dun-Rite" },
   description:
-    "Professional mobile and in-shop detailing, ceramic coating, paint correction and paint protection in Myrtle Beach, SC.",
+    "Mobile auto detailing at your home or office in Myrtle Beach, SC, plus in-studio ceramic coating, paint correction and paint protection from Dun-Rite.",
   alternates: { canonical: "/" },
 };
 

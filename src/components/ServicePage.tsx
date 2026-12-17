@@ -19,6 +19,10 @@ export default function ServicePage({ service }: { service: Service }) {
     .filter((s): s is Service => !!s);
   const gallery = service.gallery ?? [];
   const isCeramic = service.slug === "ceramic-coating";
+  const quoteService =
+    service.slug === "monthly-mobile-car-detailing"
+      ? "Dun-Rite Vehicle Care Membership"
+      : service.title;
 
   return (
     <>
@@ -65,7 +69,7 @@ export default function ServicePage({ service }: { service: Service }) {
           </nav>
           <Words
             as="h1"
-            text={service.title}
+            text={`${service.title} in ${SITE.city}, SC`}
             className="max-w-[16ch] text-[clamp(2.4rem,8vw,8.6rem)] md:max-w-[60%]"
           />
           <Reveal delay={0.2}>
@@ -73,7 +77,7 @@ export default function ServicePage({ service }: { service: Service }) {
           </Reveal>
           <Reveal delay={0.3} className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link
-              href={`/get-a-quote?service=${encodeURIComponent(service.title)}`}
+              href={`/get-a-quote?service=${encodeURIComponent(quoteService)}`}
               className="btn btn-pink"
             >
               Get a Quote <span className="arrow" aria-hidden>→</span>
@@ -105,6 +109,14 @@ export default function ServicePage({ service }: { service: Service }) {
                   <p>{p}</p>
                 </Reveal>
               ))}
+              {service.slug === "monthly-mobile-car-detailing" && (
+                <Link
+                  href="/pricing#memberships-gift-cards"
+                  className="u-link inline-block text-pink"
+                >
+                  See vehicle-care membership pricing
+                </Link>
+              )}
             </div>
           </div>
 
@@ -126,7 +138,7 @@ export default function ServicePage({ service }: { service: Service }) {
                     : "Pricing depends on your vehicle and its condition. Request a quote for exact details."}
                 </p>
                 <Link
-                  href={`/get-a-quote?service=${encodeURIComponent(service.title)}`}
+                  href={`/get-a-quote?service=${encodeURIComponent(quoteService)}`}
                   className="btn btn-pink mt-6 w-full"
                 >
                   Get a Quote

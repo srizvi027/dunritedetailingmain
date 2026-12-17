@@ -67,7 +67,12 @@ export default function QuoteForm() {
   const preset = params.get("service");
 
   const initial = useMemo(() => {
-    const all = [...QUOTE_OPTIONS.interior, ...QUOTE_OPTIONS.exterior, ...QUOTE_OPTIONS.boat];
+    const all = [
+      ...QUOTE_OPTIONS.interior,
+      ...QUOTE_OPTIONS.exterior,
+      ...QUOTE_OPTIONS.boat,
+      ...QUOTE_OPTIONS.membership,
+    ];
     if (!preset) return new Set<string>();
     const hit = all.find((o) => o.toLowerCase() === preset.toLowerCase());
     return new Set<string>(hit ? [hit] : []);
@@ -192,6 +197,7 @@ export default function QuoteForm() {
       <Chips name="svc-interior" legend="Interior services" options={QUOTE_OPTIONS.interior} selected={picked} toggle={toggle} />
       <Chips name="svc-exterior" legend="Exterior services" options={QUOTE_OPTIONS.exterior} selected={picked} toggle={toggle} />
       <Chips name="svc-boat" legend="Boating detail" options={QUOTE_OPTIONS.boat} selected={picked} toggle={toggle} />
+      <Chips name="svc-membership" legend="Membership" options={QUOTE_OPTIONS.membership} selected={picked} toggle={toggle} />
 
       <div>
         <label htmlFor="q-details" className={label}>Additional details (optional)</label>

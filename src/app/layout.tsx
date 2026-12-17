@@ -58,10 +58,10 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "AutoDetailing",
+  "@type": "AutomotiveBusiness",
   name: SITE.name,
   legalName: SITE.legalName,
-  url: SITE.url,
+  url: `${SITE.url}/`,
   telephone: SITE.tel,
   email: SITE.email,
   image: `${SITE.url}${MEDIA.instagramBmw.src}`,

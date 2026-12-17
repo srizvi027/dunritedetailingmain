@@ -37,6 +37,11 @@ export default function Footer() {
                 </li>
               ))}
               <li>
+                <Link href="/service-areas" className="u-link text-silver hover:text-white">
+                  Service Areas
+                </Link>
+              </li>
+              <li>
                 <Link href="/get-a-quote" className="u-link text-silver hover:text-white">
                   Get a Quote
                 </Link>
