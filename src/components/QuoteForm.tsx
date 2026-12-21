@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { CONSENT_TEXT, QUOTE_OPTIONS, SITE } from "@/lib/content";
 
 type Status =
@@ -226,6 +227,18 @@ export default function QuoteForm() {
         />
         <span>{CONSENT_TEXT}</span>
       </label>
+
+      <p className="text-xs leading-relaxed text-steel">
+        By submitting this form, you agree to our{" "}
+        <Link href="/privacy-policy" className="u-link text-silver hover:text-white">
+          Privacy Policy
+        </Link>{" "}
+        and{" "}
+        <Link href="/terms-and-conditions" className="u-link text-silver hover:text-white">
+          Terms &amp; Conditions
+        </Link>
+        .
+      </p>
 
       {status.s === "unconfigured" && (
         <div role="alert" className="border border-white/20 bg-white/[0.04] p-6 text-sm leading-relaxed text-silver">

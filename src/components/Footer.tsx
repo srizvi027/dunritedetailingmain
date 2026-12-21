@@ -95,6 +95,10 @@ export default function Footer() {
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-[1600px] flex-col gap-2 px-5 py-6 text-xs text-steel sm:flex-row sm:justify-between sm:px-8 lg:px-12">
           <p>© {new Date().getFullYear()} {SITE.legalName}. All rights reserved.</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/privacy-policy" className="u-link hover:text-white">Privacy Policy</Link>
+            <Link href="/terms-and-conditions" className="u-link hover:text-white">Terms &amp; Conditions</Link>
+          </div>
           <p>Serving {SITE.areas.join(" · ")}</p>
         </div>
       </div>
