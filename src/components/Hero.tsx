@@ -28,105 +28,6 @@ function useLoaderDone() {
   return ready;
 }
 
-function Snowfall() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const context = canvas.getContext("2d");
-    if (!context) return;
-
-    const particles: Array<{
-      x: number;
-      y: number;
-      radius: number;
-      speed: number;
-      drift: number;
-      opacity: number;
-    }> = [];
-
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = rect.width * ratio;
-      canvas.height = rect.height * ratio;
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-      const targetCount = Math.max(45, Math.floor(rect.width / 22));
-      particles.length = 0;
-      for (let i = 0; i < targetCount; i += 1) {
-        particles.push({
-          x: Math.random() * rect.width,
-          y: Math.random() * rect.height,
-          radius: 0.7 + Math.random() * 1.8,
-          speed: 0.25 + Math.random() * 0.75,
-          drift: (Math.random() - 0.5) * 0.35,
-          opacity: 0.25 + Math.random() * 0.55,
-        });
-      }
-    };
-
-    let frame = 0;
-    const draw = () => {
-      const rect = canvas.getBoundingClientRect();
-      context.clearRect(0, 0, rect.width, rect.height);
-
-      for (const particle of particles) {
-        particle.y += particle.speed;
-        particle.x += particle.drift + Math.sin(particle.y * 0.012) * 0.12;
-
-        if (particle.y > rect.height + 4) {
-          particle.y = -4;
-          particle.x = Math.random() * rect.width;
-        }
-        if (particle.x > rect.width + 4) particle.x = -4;
-        if (particle.x < -4) particle.x = rect.width + 4;
-
-        context.beginPath();
-        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-        context.fillStyle = `rgba(255, 255, 255, ${particle.opacity})`;
-        context.fill();
-      }
-
-      frame = window.requestAnimationFrame(draw);
-    };
-
-    resize();
-    window.addEventListener("resize", resize);
-    draw();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
-      aria-hidden
-    />
-  );
-}
-
-function HolidayLights() {
-  return (
-    <div className="holiday-lights pointer-events-none absolute left-0 right-0 top-[108px] z-[6] h-10 overflow-hidden" aria-hidden>
-      <div className="holiday-wire absolute left-[-2%] right-[-2%] top-2 h-4 rotate-[-1deg]" />
-      {Array.from({ length: 18 }).map((_, index) => (
-        <span
-          key={index}
-          className={`holiday-bulb holiday-bulb-${index % 4}`}
-          style={{ left: `${2 + index * 5.65}%`, animationDelay: `${index * 0.16}s` }}
-        />
-      ))}
-    </div>
-  );
-}
-
 function Line({
   children,
   ready,
@@ -199,9 +100,6 @@ export default function Hero() {
           <div className="hex-bg absolute inset-0 opacity-30" />
         </motion.div>
       </motion.div>
-
-      <Snowfall />
-      <HolidayLights />
 
       <motion.div
         style={reduce ? undefined : { y: textY, opacity: fade }}

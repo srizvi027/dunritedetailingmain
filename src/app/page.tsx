@@ -7,7 +7,6 @@ import GallerySection from "@/components/GallerySection";
 import Why from "@/components/Why";
 import Testimonials from "@/components/Testimonials";
 import CTA from "@/components/CTA";
-import HolidayOfferPopup from "@/components/HolidayOfferPopup";
 
 export const metadata: Metadata = {
   title: { absolute: "Mobile Auto Detailing in Myrtle Beach, SC | Dun-Rite" },
@@ -19,7 +18,6 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <HolidayOfferPopup />
       <Hero />
       <About />
       <ServicesIndex />
